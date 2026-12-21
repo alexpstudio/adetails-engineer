@@ -48,17 +48,23 @@
 
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
+  function showIfBannerClosed() {
+    const consentBanner = document.getElementById('consent-banner');
+    if (consentBanner && !consentBanner.hidden) return;
+    if (sheet) sheet.hidden = false;
+  }
+
   if (!isStandalone && !wasDismissedRecently()) {
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e as unknown as typeof deferredPrompt;
-      if (sheet) sheet.hidden = false;
+      window.setTimeout(showIfBannerClosed, 4000);
     });
 
     if (isIos && sheet && desc && confirmBtn) {
       desc.textContent = 'Toque em Compartilhar no Safari e depois em "Adicionar à Tela de Início".';
       confirmBtn.hidden = true;
-      sheet.hidden = false;
+      window.setTimeout(showIfBannerClosed, 4000);
     }
   }
 

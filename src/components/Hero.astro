@@ -166,12 +166,36 @@ import Icon from './Icon.astro';
   }
 
   @media (max-width: 767px) {
+    .hero {
+      min-height: 320px;
+    }
+
+    .hero__content {
+      padding-block: 2rem 2.25rem;
+    }
+
+    .hero__title {
+      font-size: clamp(1.7rem, 6.8vw, 2.2rem);
+      line-height: 1.12;
+      max-width: 100%;
+    }
+
+    .hero__title br {
+      display: none;
+    }
+
+    .hero__subtitle {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin-bottom: 1.25rem;
+    }
+
     .hero__overlay {
       background: linear-gradient(
         180deg,
-        rgba(9, 27, 51, 0.9) 0%,
-        rgba(9, 27, 51, 0.84) 60%,
-        rgba(9, 27, 51, 0.94) 100%
+        rgba(9, 27, 51, 0.88) 0%,
+        rgba(9, 27, 51, 0.74) 52%,
+        rgba(9, 27, 51, 0.92) 100%
       );
     }
 

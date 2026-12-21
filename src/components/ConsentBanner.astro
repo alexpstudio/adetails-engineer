@@ -140,7 +140,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
     background: var(--color-navy-950);
     color: var(--color-white);
     border-top: 2px solid var(--color-sky-400);
-    padding-block: 1rem;
+    padding-block: 0.75rem;
     box-shadow: 0 -6px 24px rgba(9, 27, 51, 0.35);
   }
 
@@ -151,12 +151,13 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
   .consent-banner__inner {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.65rem;
   }
 
   .consent-banner__text {
     margin: 0;
-    font-size: var(--text-sm);
+    font-size: 0.82rem;
+    line-height: 1.4;
     color: rgba(255, 255, 255, 0.92);
   }
 
