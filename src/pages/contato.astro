@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
+import ContactForm from '../islands/ContactForm';
 import { SITE, whatsappLink } from '../config/site';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 
 <BaseLayout
@@ -76,10 +79,7 @@ import { SITE, whatsappLink } from '../config/site';
 
       <div class="contact-form-wrap" id="contact-form-slot">
         <h2>Solicite um orçamento</h2>
-        <p class="form-note">
-          O formulário interativo com envio de arquivos e proteção anti-spam será conectado na
-          Etapa 3. Enquanto isso, utilize nossos canais diretos ao lado.
-        </p>
+        <ContactForm client:visible turnstileSiteKey={turnstileSiteKey} />
         <noscript>
           <p class="noscript-box">
             Para enviar sua solicitação sem JavaScript, entre em contato pelo e-mail{' '}
@@ -166,13 +166,185 @@ import { SITE, whatsappLink } from '../config/site';
     border-bottom: 3px solid var(--color-sky-400);
   }
 
-  .form-note,
   .noscript-box {
     background: var(--color-gray-50);
     border-left: 3px solid var(--color-sky-400);
     padding: 1rem;
     border-radius: 4px;
     color: var(--color-gray-700);
+    margin-top: 1rem;
+  }
+
+  :global(.cf-form) {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  :global(.cf-row) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  :global(.cf-field) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  :global(.cf-field label) {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-navy-950);
+  }
+
+  :global(.cf-field input),
+  :global(.cf-field select),
+  :global(.cf-field textarea) {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 0.85rem;
+    font-size: 1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--radius-input);
+    color: var(--color-gray-900);
+  }
+
+  :global(.cf-field textarea) {
+    min-height: 112px;
+    resize: vertical;
+  }
+
+  :global(.cf-dropzone) {
+    border: 2px dashed var(--color-gray-300);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    text-align: center;
+    background: var(--color-gray-50);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  :global(.cf-dropzone.is-dragging) {
+    border-color: var(--color-sky-400);
+    background: rgba(98, 190, 245, 0.08);
+  }
+
+  :global(.cf-dropzone__btn) {
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-navy-900);
+    background: var(--color-white);
+    color: var(--color-navy-900);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :global(.cf-dropzone__hint) {
+    font-size: var(--text-xs);
+    color: var(--color-gray-500);
+  }
+
+  :global(.cf-file-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  :global(.cf-file-list li) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-gray-50);
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-input);
+    font-size: var(--text-sm);
+  }
+
+  :global(.cf-file-list button) {
+    border: 0;
+    background: transparent;
+    color: var(--color-error);
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  :global(.cf-consent) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  :global(.cf-consent input) {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  :global(.cf-consent label) {
+    font-size: var(--text-sm);
+    color: var(--color-gray-700);
+  }
+
+  :global(.cf-consent a) {
+    color: var(--color-navy-900);
+    text-decoration: underline;
+  }
+
+  :global(.cf-error) {
+    background: rgba(185, 28, 28, 0.08);
+    border-left: 3px solid var(--color-error);
+    padding: 0.85rem 1rem;
+    border-radius: 4px;
+    color: var(--color-error);
+    font-size: var(--text-sm);
+  }
+
+  :global(.cf-error p) {
+    margin: 0;
+  }
+
+  :global(.cf-error__fallback) {
+    margin-top: 0.4rem !important;
+    color: var(--color-gray-700);
+  }
+
+  :global(.cf-error__fallback a) {
+    color: var(--color-navy-900);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  :global(.cf-submit) {
+    width: 100%;
+  }
+
+  :global(.cf-lgpd-note) {
+    font-size: var(--text-xs);
+    color: var(--color-gray-500);
+    margin: 0;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    :global(.cf-row) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    :global(.cf-row--city) {
+      grid-template-columns: 1.5fr 0.6fr;
+    }
   }
 
   @media (min-width: 1024px) {

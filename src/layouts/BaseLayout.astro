@@ -6,6 +6,9 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import SEO from '../components/SEO.astro';
+import ChatWidget from '../islands/ChatWidget';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
 interface Props {
   title: string;
@@ -57,5 +60,6 @@ const {
     </main>
     <Footer />
     <MobileActionBar hide={hideMobileBar} />
+    <ChatWidget client:idle turnstileSiteKey={turnstileSiteKey} />
   </body>
 </html>
