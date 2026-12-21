@@ -52,6 +52,9 @@ function verifySessionCookie(cookieHeader: string | null): boolean {
 }
 
 export default async function handler(req: Request, context: Context): Promise<Response> {
+  if (process.env.CHAT_ENABLED !== 'true') {
+    return jsonResponse({ error: 'Assistente virtual desativado.' }, 404);
+  }
   if (req.method !== 'POST') {
     return jsonResponse({ error: 'Método não permitido.' }, 405);
   }

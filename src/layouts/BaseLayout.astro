@@ -9,6 +9,7 @@ import SEO from '../components/SEO.astro';
 import ChatWidget from '../islands/ChatWidget';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const chatEnabled = import.meta.env.PUBLIC_CHAT_ENABLED === 'true';
 
 interface Props {
   title: string;
@@ -60,6 +61,6 @@ const {
     </main>
     <Footer />
     <MobileActionBar hide={hideMobileBar} />
-    <ChatWidget client:idle turnstileSiteKey={turnstileSiteKey} />
+    {chatEnabled && <ChatWidget client:idle turnstileSiteKey={turnstileSiteKey} />}
   </body>
 </html>
