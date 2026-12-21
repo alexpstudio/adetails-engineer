@@ -36,6 +36,19 @@ import Logo from './Logo.astro';
       </nav>
     </div>
   </div>
+  <div class="site-footer__credit">
+    <div class="container site-footer__credit-inner">
+      <span>Produzido por</span>
+      <img
+        src="/images/alexp-tech-logo.png"
+        alt="ALEXP TECH"
+        width="64"
+        height="24"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
   <div class="site-footer__bar" aria-hidden="true"></div>
 </footer>
 
@@ -116,6 +129,32 @@ import Logo from './Logo.astro';
     color: var(--color-sky-400);
   }
 
+  .site-footer__credit {
+    background: #051020;
+    border-top: 1px solid rgba(98, 190, 245, 0.22);
+    padding-block: 0.55rem;
+  }
+
+  .site-footer__credit-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .site-footer__credit-inner img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 0 2px rgba(98, 190, 245, 0.25));
+  }
+
   .site-footer__bar {
     height: 3px;
     background: var(--color-sky-400);
@@ -126,7 +165,13 @@ import Logo from './Logo.astro';
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      gap: 2rem;
+      gap: 1.5rem;
+    }
+
+    .site-footer__contacts {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 0.9rem;
     }
 
     .site-footer__sep {
