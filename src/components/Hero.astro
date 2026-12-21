@@ -1,0 +1,182 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 767px)" srcset="/images/hero-industrial.webp" />
+      <img
+        src="/images/hero-industrial.webp"
+        alt="Plataforma industrial metálica com guarda-corpos amarelos, grades de proteção NR-12 e silos em aço inox"
+        width="1600"
+        height="720"
+        fetchpriority="high"
+        decoding="async"
+        class="hero__img"
+      />
+    </picture>
+    <div class="hero__overlay"></div>
+    <div class="hero__streaks"></div>
+  </div>
+
+  <div class="container hero__content">
+    <h1 id="hero-title" class="hero__title">
+      Transformamos<br />
+      conhecimento técnico<br />
+      em <span class="hero__accent">soluções industriais.</span>
+    </h1>
+    <div class="hero__rule" aria-hidden="true"></div>
+    <p class="hero__subtitle">
+      Projetos mecânicos • Engenharia • Preparação para fabricação • Adequações NR-12
+    </p>
+    <div class="hero__actions">
+      <a href="/contato/" class="btn btn--steel hero__cta">
+        <span>Solicitar orçamento</span>
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--color-navy-950);
+    color: var(--color-white);
+    overflow: hidden;
+    min-height: clamp(300px, 31vw, 355px);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(9, 27, 51, 0.98) 0%,
+      rgba(9, 27, 51, 0.92) 30%,
+      rgba(11, 37, 69, 0.58) 46%,
+      rgba(11, 37, 69, 0.08) 62%,
+      rgba(11, 37, 69, 0) 75%
+    );
+  }
+
+  .hero__streaks {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(128deg, rgba(98, 190, 245, 0.2) 0%, rgba(98, 190, 245, 0.04) 14%, transparent 26%),
+      linear-gradient(118deg, transparent 28%, rgba(98, 190, 245, 0.16) 28.2%, transparent 29%);
+    pointer-events: none;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(1.75rem, 2.5vw, 2.35rem);
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 1.35rem + 2.1vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+    margin-bottom: 0.7rem;
+    text-shadow: 0 2px 14px rgba(9, 27, 51, 0.55);
+  }
+
+  .hero__accent {
+    color: var(--color-sky-400);
+  }
+
+  .hero__rule {
+    width: min(100%, 540px);
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(98, 190, 245, 0.85) 0%, rgba(98, 190, 245, 0.12) 100%);
+    margin-bottom: 0.65rem;
+  }
+
+  .hero__subtitle {
+    font-size: clamp(0.88rem, 0.82rem + 0.2vw, 0.98rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.94);
+    margin-bottom: 1.25rem;
+    max-width: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hero__img {
+      width: 72%;
+      margin-left: auto;
+      object-position: center center;
+    }
+
+    .hero__subtitle {
+      white-space: nowrap;
+    }
+  }
+
+  .hero__cta {
+    min-height: 44px;
+    padding: 0.5rem 1.65rem;
+    font-size: 1rem;
+    color: var(--color-navy-950);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.09) 0px,
+        rgba(255, 255, 255, 0.09) 1px,
+        rgba(9, 27, 51, 0.03) 1px,
+        rgba(9, 27, 51, 0.03) 2px
+      ),
+      linear-gradient(
+        105deg,
+        #B6BDC7 0%,
+        #E4E8EE 18%,
+        #FAFBFD 36%,
+        #C7CDD7 52%,
+        #F2F4F8 72%,
+        #B5BCC7 100%
+      );
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+      0 6px 18px rgba(4, 12, 24, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 3px rgba(9, 27, 51, 0.25);
+  }
+
+  .hero__cta:hover {
+    filter: brightness(1.04);
+  }
+
+  @media (max-width: 767px) {
+    .hero__overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 27, 51, 0.9) 0%,
+        rgba(9, 27, 51, 0.84) 60%,
+        rgba(9, 27, 51, 0.94) 100%
+      );
+    }
+
+    .hero__cta {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  light?: boolean;
+}
+
+const { items, light = false } = Astro.props;
+---
+
+<nav aria-label="Navegação estrutural" class={`breadcrumbs ${light ? 'breadcrumbs--light' : ''}`}>
+  <ol class="breadcrumbs__list">
+    {items.map((item, idx) => (
+      <li class="breadcrumbs__item">
+        {idx > 0 && (
+          <span class="breadcrumbs__sep" aria-hidden="true">
+            <Icon name="arrow" size={14} />
+          </span>
+        )}
+        {item.href && idx < items.length - 1 ? (
+          <a href={item.href} class="breadcrumbs__link">{item.label}</a>
+        ) : (
+          <span aria-current="page" class="breadcrumbs__current">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .breadcrumbs__sep {
+    display: inline-flex;
+    opacity: 0.65;
+  }
+
+  .breadcrumbs__link {
+    opacity: 0.85;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .breadcrumbs__link:hover {
+    opacity: 1;
+    color: var(--color-sky-400);
+  }
+
+  .breadcrumbs__current {
+    font-weight: 600;
+  }
+
+  .breadcrumbs--light {
+    color: var(--color-white);
+  }
+</style>

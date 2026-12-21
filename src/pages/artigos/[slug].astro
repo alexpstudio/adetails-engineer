@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('artigos');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} | ADETAILS ENGINEER`}
+  description={entry.data.description}
+  type="article"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Início', href: '/' },
+          { label: 'Artigos', href: '/artigos/' },
+          { label: entry.data.title },
+        ]}
+        light
+      />
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.category} · {entry.data.readingTime}</p>
+    </div>
+  </section>
+
+  <article class="section">
+    <div class="container article-body">
+      <Content />
+    </div>
+  </article>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .article-body {
+    max-width: 72ch;
+  }
+
+  .article-body :global(h2) {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin: 1.75rem 0 0.65rem;
+  }
+
+  .article-body :global(p) {
+    color: var(--color-gray-700);
+    margin-bottom: 1rem;
+  }
+</style>

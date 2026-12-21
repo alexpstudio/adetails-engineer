@@ -1,0 +1,48 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = '/images/og-default.jpg',
+  noindex = false,
+  type = 'website',
+} = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || SITE.url;
+const canonicalUrl = canonical
+  ? new URL(canonical, siteBase).toString()
+  : new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL(ogImage, siteBase).toString();
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<meta name="geo.region" content="BR-SP" />
+<meta name="geo.placename" content="São Paulo" />

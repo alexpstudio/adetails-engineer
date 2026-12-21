@@ -1,0 +1,108 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  variant?: 'dark' | 'light';
+  compact?: boolean;
+}
+
+const { variant = 'dark', compact = false } = Astro.props;
+const markSrc = variant === 'light' ? '/images/logo-mark-light.png' : '/images/logo-mark-dark.png';
+---
+
+<span class={`brand brand--${variant} ${compact ? 'brand--compact' : ''}`}>
+  <img
+    src={markSrc}
+    alt="Símbolo ADETAILS ENGINEER"
+    width="44"
+    height="44"
+    class="brand__mark"
+    decoding="async"
+  />
+  <span class="brand__divider" aria-hidden="true"></span>
+  <span class="brand__text">
+    <span class="brand__name">{SITE.name}</span>
+    <span class="brand__tagline">{SITE.tagline}</span>
+  </span>
+</span>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    line-height: 1.15;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand__divider {
+    width: 1px;
+    height: 32px;
+    background-color: currentColor;
+    opacity: 0.35;
+    flex-shrink: 0;
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand__name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand__tagline {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.82;
+    white-space: nowrap;
+  }
+
+  .brand--dark {
+    color: var(--color-navy-950);
+  }
+
+  .brand--light {
+    color: var(--color-white);
+  }
+
+  .brand--compact .brand__tagline {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .brand__mark {
+      width: 44px;
+      height: 44px;
+    }
+
+    .brand__divider {
+      height: 36px;
+    }
+
+    .brand__name {
+      font-size: 1.25rem;
+    }
+
+    .brand__tagline {
+      font-size: 0.72rem;
+    }
+
+    .brand--compact .brand__tagline {
+      display: block;
+    }
+  }
+</style>

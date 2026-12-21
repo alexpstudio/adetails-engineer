@@ -1,0 +1,37 @@
+{
+  "name": "adetails-engineer-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional da ADETAILS ENGINEER LTDA — Astro + React + Netlify Functions",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild-headers.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "netlify:dev": "netlify dev"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.0",
+    "@astrojs/sitemap": "^3.7.0",
+    "@fontsource-variable/source-sans-3": "^5.2.0",
+    "@netlify/blobs": "^11.1.0",
+    "@vite-pwa/astro": "^2.0.0",
+    "astro": "^7.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.188.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@netlify/functions": "^6.2.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.0"
+  }
+}

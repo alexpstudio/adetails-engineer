@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Termos de Uso | ADETAILS ENGINEER"
+  description="Termos e condições de uso do site institucional da ADETAILS ENGINEER LTDA."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Termos de Uso' }]} light />
+      <h1>Termos de Uso</h1>
+      <p>Condições gerais de navegação e solicitação de propostas.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-body">
+      <p class="legal-notice">
+        Documento-base para revisão jurídica. Recomenda-se revisar com advogado antes da publicação
+        definitiva.
+      </p>
+
+      <h2>1. Finalidade do site</h2>
+      <p>
+        Este site apresenta os serviços de engenharia industrial da <strong>{SITE.legalName}</strong>{' '}
+        e disponibiliza canais para solicitação de orçamentos.
+      </p>
+
+      <h2>2. Informações técnicas e propostas</h2>
+      <p>
+        Os conteúdos, artigos e respostas do assistente virtual têm caráter informativo e não
+        substituem análise técnica específica, visita de campo, apreciação de riscos (NR-12) ou
+        proposta comercial formal. A emissão de ART ocorre conforme as atribuições profissionais no
+        CREA e o escopo contratado.
+      </p>
+
+      <h2>3. Propriedade intelectual</h2>
+      <p>
+        Marca, identidade visual, textos e materiais próprios do site pertencem à{' '}
+        <strong>{SITE.legalName}</strong>. Os arquivos enviados pelos clientes no formulário de
+        orçamento permanecem de titularidade dos respectivos remetentes.
+      </p>
+
+      <h2>4. Contato</h2>
+      <p>
+        Dúvidas sobre estes termos podem ser enviadas para{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .legal-body {
+    max-width: 74ch;
+  }
+
+  .legal-notice {
+    background: var(--color-gray-50);
+    border-left: 3px solid var(--color-sky-400);
+    padding: 0.9rem 1rem;
+    font-weight: 600;
+    color: var(--color-navy-950);
+  }
+
+  .legal-body h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin: 1.75rem 0 0.65rem;
+  }
+
+  .legal-body a {
+    color: var(--color-navy-900);
+    text-decoration: underline;
+  }
+</style>

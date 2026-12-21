@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Política de Privacidade | ADETAILS ENGINEER"
+  description="Política de Privacidade e tratamento de dados pessoais (LGPD) da ADETAILS ENGINEER LTDA."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs
+        items={[{ label: 'Início', href: '/' }, { label: 'Política de Privacidade' }]}
+        light
+      />
+      <h1>Política de Privacidade</h1>
+      <p>Tratamento de dados pessoais em conformidade com a LGPD (Lei 13.709/2018).</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-body">
+      <p class="legal-notice">
+        Documento-base para revisão jurídica. Recomenda-se revisar com advogado antes da publicação
+        definitiva.
+      </p>
+
+      <h2>1. Controlador dos dados</h2>
+      <p>
+        A responsável pelo tratamento dos dados coletados neste site é a{' '}
+        <strong>{SITE.legalName}</strong>, CNPJ {SITE.cnpj || '[preencher]'}, canal de atendimento
+        pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>2. Dados coletados e finalidades</h2>
+      <ul>
+        <li>
+          <strong>Formulário de orçamento:</strong> nome, telefone/WhatsApp, e-mail, empresa,
+          cidade, estado, descrição da demanda e eventuais arquivos técnicos anexados, utilizados
+          exclusivamente para análise técnica, elaboração de proposta comercial e contato.
+        </li>
+        <li>
+          <strong>Assistente virtual:</strong> mensagens digitadas no chat para orientações sobre
+          nossos serviços. Não envie dados pessoais sensíveis ou documentos confidenciais pelo chat.
+        </li>
+        <li>
+          <strong>Métricas de acesso (mediante consentimento):</strong> dados agregados de navegação
+          via Google Analytics 4 apenas quando você aceita cookies analíticos no banner de
+          consentimento.
+        </li>
+      </ul>
+
+      <h2>3. Bases legais</h2>
+      <p>
+        O tratamento ocorre para execução de procedimentos preliminares relacionados a contrato
+        solicitado pelo titular (art. 7º, V da LGPD), legítimo interesse na segurança das aplicações
+        (proteção contra spam e abuso) e consentimento para cookies analíticos.
+      </p>
+
+      <h2>4. Operadores e compartilhamento</h2>
+      <p>
+        Para viabilizar o site e os canais de atendimento, utilizamos infraestrutura de terceiros:
+        Netlify (hospedagem e funções), Cloudflare Turnstile (proteção anti-spam), Resend (envio
+        transacional de e-mails de orçamento), Anthropic (processamento das respostas do assistente)
+        e Google Analytics 4 (apenas após consentimento).
+      </p>
+
+      <h2>5. Retenção e segurança</h2>
+      <p>
+        Os dados são mantidos pelo tempo necessário ao atendimento comercial, cumprimento de
+        obrigações legais ou pelo prazo informado ao cliente. Adotamos HTTPS, controle de acesso e
+        regras restritas de validação de arquivos.
+      </p>
+
+      <h2>6. Direitos do titular e canal do encarregado</h2>
+      <p>
+        Você pode solicitar confirmação de tratamento, acesso, correção ou eliminação de seus dados
+        pessoais pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .legal-body {
+    max-width: 74ch;
+  }
+
+  .legal-notice {
+    background: var(--color-gray-50);
+    border-left: 3px solid var(--color-sky-400);
+    padding: 0.9rem 1rem;
+    font-weight: 600;
+    color: var(--color-navy-950);
+  }
+
+  .legal-body h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin: 1.75rem 0 0.65rem;
+  }
+
+  .legal-body a {
+    color: var(--color-navy-900);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Institucional | ADETAILS ENGINEER LTDA"
+  description="Qualidade, segurança da informação, confidencialidade, privacidade (LGPD) e dados cadastrais da ADETAILS ENGINEER LTDA."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Institucional' }]} light />
+      <h1>Institucional</h1>
+      <p>Compromisso com qualidade técnica, confidencialidade e conformidade legal.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container inst-grid">
+      <article class="inst-card">
+        <Icon name="check" size={28} />
+        <h2>Qualidade</h2>
+        <p>
+          Padronização de desenhos, controle de revisões e conferência dimensional antes da emissão
+          definitiva dos pacotes técnicos.
+        </p>
+      </article>
+      <article class="inst-card">
+        <Icon name="lock" size={28} />
+        <h2>Segurança da informação</h2>
+        <p>
+          Acesso restrito aos arquivos enviados pelos clientes, tráfego criptografado (HTTPS) e
+          boas práticas de proteção contra acessos não autorizados.
+        </p>
+      </article>
+      <article class="inst-card">
+        <Icon name="shield" size={28} />
+        <h2>Confidencialidade</h2>
+        <p>
+          Desenhos, especificações e dados de processo são tratados em sigilo, com possibilidade de
+          assinatura de termo de confidencialidade (NDA) mediante solicitação.
+        </p>
+      </article>
+      <article class="inst-card">
+        <Icon name="certificate" size={28} />
+        <h2>Privacidade e LGPD</h2>
+        <p>
+          Os dados informados em nossos canais de atendimento são utilizados apenas para responder
+          às solicitações comerciais e técnicas, conforme a LGPD.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Dados da empresa</h2>
+      <dl class="company-data">
+        <div>
+          <dt>Razão social</dt>
+          <dd>{SITE.legalName}</dd>
+        </div>
+        <div>
+          <dt>CNPJ</dt>
+          <dd>{SITE.cnpj || '[preencher]'}</dd>
+        </div>
+        <div>
+          <dt>Atividades (CNAE)</dt>
+          <dd>
+            {SITE.cnaes.map((c) => `${c.code} — ${c.label}`).join(' · ')}
+          </dd>
+        </div>
+        <div>
+          <dt>Atendimento</dt>
+          <dd>Grande São Paulo, Grande ABC, Estado de SP e remoto em todo o Brasil</dd>
+        </div>
+      </dl>
+
+      <div class="legal-links">
+        <a href="/politica-de-privacidade/" class="btn btn--outline-navy">Política de Privacidade</a>
+        <a href="/termos-de-uso/" class="btn btn--outline-navy">Termos de Uso</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .section--alt {
+    background: var(--color-gray-50);
+  }
+
+  .section h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin-bottom: 1.25rem;
+  }
+
+  .inst-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .inst-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--color-sky-400);
+  }
+
+  .inst-card :global(svg) {
+    color: var(--color-navy-900);
+    margin-bottom: 0.75rem;
+  }
+
+  .inst-card h2 {
+    font-size: var(--text-h3);
+    margin-bottom: 0.5rem;
+  }
+
+  .inst-card p {
+    margin: 0;
+    color: var(--color-gray-700);
+  }
+
+  .company-data {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .company-data dt {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--color-gray-500);
+  }
+
+  .company-data dd {
+    margin: 0.25rem 0 0;
+    font-weight: 600;
+    color: var(--color-navy-950);
+  }
+
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .inst-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .company-data {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+
+const articles = await getCollection('artigos');
+---
+
+<BaseLayout
+  title="Artigos Técnicos | ADETAILS ENGINEER"
+  description="Conteúdo técnico sobre projetos mecânicos, desenho 2D/3D, preparação para fabricação e adequação de máquinas à NR-12."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Artigos' }]} light />
+      <h1>Artigos técnicos</h1>
+      <p>Orientações práticas sobre projetos mecânicos, detalhamento e segurança industrial.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container articles-grid">
+      {articles.map((article) => (
+        <article class="article-card">
+          <div class="article-card__meta">
+            <span>{article.data.category}</span>
+            <span>{article.data.readingTime}</span>
+          </div>
+          <h2>{article.data.title}</h2>
+          <p>{article.data.description}</p>
+          <a href={`/artigos/${article.id}/`} class="article-card__link">
+            <span>Ler artigo</span>
+            <Icon name="arrow" size={16} />
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .article-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--color-sky-400);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .article-card__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-sky-500);
+    text-transform: uppercase;
+  }
+
+  .article-card h2 {
+    font-size: var(--text-h3);
+    color: var(--color-navy-950);
+    margin: 0;
+  }
+
+  .article-card p {
+    color: var(--color-gray-500);
+    margin: 0;
+    flex: 1;
+  }
+
+  .article-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    color: var(--color-navy-900);
+    min-height: 44px;
+  }
+
+  @media (min-width: 768px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

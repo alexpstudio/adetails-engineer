@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ValuesBar from '../components/ValuesBar.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Quem somos | ADETAILS ENGINEER LTDA"
+  description="Conheça a ADETAILS ENGINEER LTDA: empresa de engenharia industrial fundada em 2025, unindo engenharia de produção, mecânica e segurança do trabalho."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Quem somos' }]} light />
+      <h1>Quem somos</h1>
+      <p>Engenharia aplicada à realidade da indústria, do projeto à operação segura.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2>Engenharia aplicada à realidade da indústria</h2>
+        <p>
+          Fundada em {SITE.foundingYear}, a <strong>{SITE.legalName}</strong> nasceu com o propósito
+          de entregar documentação técnica clara, projetos fabricáveis e adequações de máquinas que
+          funcionam no chão de fábrica.
+        </p>
+        <p>
+          Nossa atuação integra engenharia de produção, engenharia mecânica e engenharia de segurança
+          do trabalho, atendendo caldeirarias, usinagens, fabricantes de máquinas e plantas
+          industriais no Grande ABC, na Grande São Paulo, no interior paulista e em todo o Brasil.
+        </p>
+      </div>
+      <div class="about-media">
+        <img
+          src="/images/hero-industrial.webp"
+          alt="Estrutura metálica industrial com passarelas e proteções de segurança"
+          width="800"
+          height="500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="team-heading">
+    <div class="container">
+      <h2 id="team-heading">Nossa equipe</h2>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-card__avatar" aria-hidden="true">
+            <Icon name="factory" size={32} />
+          </div>
+          <h3>[Nome a preencher]</h3>
+          <p class="team-card__role">Engenheira de Produção — Sócia-administradora</p>
+          <p class="team-card__crea">CREA-SP: [preencher]</p>
+          <p>
+            Atuação voltada à engenharia de processos, preparação para fabricação, organização de
+            fluxo produtivo e gestão de projetos industriais.
+          </p>
+        </article>
+
+        <article class="team-card">
+          <div class="team-card__avatar" aria-hidden="true">
+            <Icon name="gear" size={32} />
+          </div>
+          <h3>[Nome a preencher]</h3>
+          <p class="team-card__role">Engenheiro Mecânico e de Segurança do Trabalho</p>
+          <p class="team-card__crea">CREA-SP: [preencher]</p>
+          <p>
+            Atuação em projetos mecânicos, estruturas, desenho técnico 2D/3D, apreciação de riscos
+            e adequações de máquinas à NR-12, com emissão de ART conforme atribuições profissionais.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mvp-heading">
+    <div class="container">
+      <h2 id="mvp-heading">Missão, visão e valores</h2>
+      <div class="mvp-grid">
+        <article class="mvp-card">
+          <h3>Missão</h3>
+          <p>
+            Transformar necessidades industriais em projetos mecânicos, desenhos técnicos e soluções
+            de segurança claros, fabricáveis e tecnicamente responsáveis.
+          </p>
+        </article>
+        <article class="mvp-card">
+          <h3>Visão</h3>
+          <p>
+            Ser referência regional e nacional como parceira técnica de indústrias, caldeirarias e
+            fabricantes de máquinas pela precisão das entregas.
+          </p>
+        </article>
+        <article class="mvp-card">
+          <h3>Valores</h3>
+          <p>
+            Precisão técnica, confidencialidade das informações dos clientes, responsabilidade legal
+            e compromisso com a qualidade em cada revisão.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ValuesBar />
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .section--alt {
+    background: var(--color-gray-50);
+  }
+
+  .section h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin-bottom: 1rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .about-media img {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .team-grid,
+  .mvp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .team-card,
+  .mvp-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--color-sky-400);
+  }
+
+  .team-card__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    background: var(--color-gray-50);
+    color: var(--color-navy-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .team-card h3,
+  .mvp-card h3 {
+    font-size: var(--text-h3);
+    color: var(--color-navy-950);
+    margin-bottom: 0.25rem;
+  }
+
+  .team-card__role {
+    font-weight: 700;
+    color: var(--color-navy-800);
+    margin-bottom: 0.25rem;
+  }
+
+  .team-card__crea {
+    font-size: var(--text-sm);
+    color: var(--color-gray-500);
+    margin-bottom: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mvp-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+import { SERVICES } from '../data/services';
+import Icon from './Icon.astro';
+---
+
+<section class="services-band" aria-labelledby="services-heading">
+  <div class="container">
+    <h2 id="services-heading" class="sr-only">Nossos serviços de engenharia</h2>
+
+    <div class="services-grid" id="services-carousel">
+      {SERVICES.map((service) => (
+        <a href={`/solucoes/${service.slug}/`} class="service-card">
+          <span class="service-card__icon" aria-hidden="true">
+            <Icon name={service.icon} size={40} />
+          </span>
+          <h3 class="service-card__title">{service.title}</h3>
+          <p class="service-card__desc">{service.short}</p>
+          <span class="service-card__line" aria-hidden="true"></span>
+        </a>
+      ))}
+    </div>
+
+    <div class="services-dots" aria-hidden="true" id="services-dots">
+      {SERVICES.map((_, idx) => (
+        <span class={`services-dot ${idx === 0 ? 'is-active' : ''}`}></span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.getElementById('services-carousel');
+  const dotsWrap = document.getElementById('services-dots');
+  if (carousel && dotsWrap) {
+    const dots = Array.from(dotsWrap.querySelectorAll('.services-dot'));
+    carousel.addEventListener(
+      'scroll',
+      () => {
+        const cards = carousel.querySelectorAll('.service-card');
+        if (!cards.length) return;
+        const cardWidth = (cards[0] as HTMLElement).offsetWidth + 12;
+        const activeIdx = Math.min(
+          dots.length - 1,
+          Math.max(0, Math.round(carousel.scrollLeft / cardWidth))
+        );
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+      },
+      { passive: true }
+    );
+  }
+</script>
+
+<style>
+  .services-band {
+    background: linear-gradient(180deg, #E7ECF2 0%, #F5F7FA 100%);
+    padding-block: 1.15rem 1.25rem;
+  }
+
+  .services-grid {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+  }
+
+  .services-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-card {
+    position: relative;
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    background: var(--color-white);
+    border: 1px solid #E2E7EE;
+    border-radius: var(--radius-card);
+    box-shadow: 0 4px 14px rgba(9, 27, 51, 0.08);
+    padding: 1.45rem 1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    overflow: hidden;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(9, 27, 51, 0.14);
+  }
+
+  .service-card__icon {
+    color: var(--color-navy-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.2rem;
+  }
+
+  .service-card__title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--color-navy-950);
+    margin: 0;
+  }
+
+  .service-card__desc {
+    font-size: 0.88rem;
+    line-height: 1.38;
+    color: var(--color-gray-500);
+    margin: 0;
+  }
+
+  .service-card__line {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0;
+    height: 3px;
+    background: var(--color-sky-400);
+    border-radius: 2px 2px 0 0;
+  }
+
+  .services-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+  }
+
+  .services-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-gray-300);
+    transition: background-color var(--transition-fast), width var(--transition-fast);
+  }
+
+  .services-dot.is-active {
+    width: 20px;
+    background: var(--color-navy-900);
+  }
+
+  @media (min-width: 768px) {
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+
+    /* 3 + 2 no tablet */
+    .service-card {
+      flex: none;
+      grid-column: span 2;
+    }
+
+    .service-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .service-card:nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+
+    .services-dots {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .services-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.1rem;
+    }
+
+    .service-card,
+    .service-card:nth-child(4),
+    .service-card:nth-child(5) {
+      grid-column: auto;
+    }
+  }
+</style>

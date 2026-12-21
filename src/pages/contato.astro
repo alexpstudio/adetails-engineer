@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, whatsappLink } from '../config/site';
+---
+
+<BaseLayout
+  title="Contato e Orçamento | ADETAILS ENGINEER"
+  description="Solicite um orçamento de projetos mecânicos, desenho técnico 2D/3D, engenharia de processos, adequações NR-12 ou ART."
+  hideMobileBar={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Contato' }]} light />
+      <h1>Contato</h1>
+      <p>Conte-nos sobre seu projeto ou necessidade industrial.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Entre em contato</h2>
+        <div class="contact-cards">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item"
+            data-track="whatsapp_click"
+          >
+            <Icon name="whatsapp" size={24} />
+            <div>
+              <strong>WhatsApp</strong>
+              <span>{SITE.whatsapp.display}</span>
+            </div>
+          </a>
+
+          <a href={`tel:${SITE.phone.e164}`} class="contact-item" data-track="phone_click">
+            <Icon name="phone" size={24} />
+            <div>
+              <strong>Telefone</strong>
+              <span>{SITE.phone.display}</span>
+            </div>
+          </a>
+
+          <a href={`mailto:${SITE.email}`} class="contact-item" data-track="email_click">
+            <Icon name="mail" size={24} />
+            <div>
+              <strong>E-mail</strong>
+              <span>{SITE.email}</span>
+            </div>
+          </a>
+        </div>
+
+        <p class="contact-hours">
+          <strong>Horário de atendimento:</strong> [preencher — padrão sugerido: segunda a sexta, 8h às 18h]
+        </p>
+        <p class="contact-areas">
+          <strong>Atendimento:</strong> Grande São Paulo, Grande ABC, Estado de São Paulo e projetos
+          remotos em todo o Brasil.
+        </p>
+
+        <a
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary contact-wa-btn"
+          data-track="whatsapp_click"
+        >
+          <Icon name="whatsapp" size={20} />
+          <span>Chamar no WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="contact-form-wrap" id="contact-form-slot">
+        <h2>Solicite um orçamento</h2>
+        <p class="form-note">
+          O formulário interativo com envio de arquivos e proteção anti-spam será conectado na
+          Etapa 3. Enquanto isso, utilize nossos canais diretos ao lado.
+        </p>
+        <noscript>
+          <p class="noscript-box">
+            Para enviar sua solicitação sem JavaScript, entre em contato pelo e-mail{' '}
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou pelo WhatsApp{' '}
+            <a href={whatsappLink()}>{SITE.whatsapp.display}</a>.
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .contact-info h2,
+  .contact-form-wrap h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin-bottom: 1rem;
+  }
+
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-card);
+    min-height: 56px;
+  }
+
+  .contact-item :global(svg) {
+    color: var(--color-navy-900);
+    flex-shrink: 0;
+  }
+
+  .contact-item strong {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-navy-950);
+  }
+
+  .contact-item span {
+    color: var(--color-gray-700);
+    font-weight: 600;
+  }
+
+  .contact-hours,
+  .contact-areas {
+    font-size: var(--text-sm);
+    color: var(--color-gray-700);
+    margin-bottom: 0.65rem;
+  }
+
+  .contact-wa-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .contact-form-wrap {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--color-sky-400);
+  }
+
+  .form-note,
+  .noscript-box {
+    background: var(--color-gray-50);
+    border-left: 3px solid var(--color-sky-400);
+    padding: 1rem;
+    border-radius: 4px;
+    color: var(--color-gray-700);
+  }
+
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .contact-wa-btn {
+      width: auto;
+    }
+  }
+</style>

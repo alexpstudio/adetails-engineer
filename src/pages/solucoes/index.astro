@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SERVICES } from '../../data/services';
+
+const steps = [
+  { title: '1. Levantamento', text: 'Análise de croquis, fotos, medidas ou visita técnica em planta.' },
+  { title: '2. Concepção', text: 'Definição da solução técnica com validação junto à sua equipe.' },
+  { title: '3. Detalhamento', text: 'Modelagem 3D, desenhos 2D de fabricação e listas de materiais.' },
+  { title: '4. Entrega', text: 'Pacote técnico revisado e emissão de ART quando aplicável.' },
+];
+---
+
+<BaseLayout
+  title="Soluções e Serviços | ADETAILS ENGINEER"
+  description="Cinco áreas de atuação: projetos mecânicos, desenho técnico 2D/3D, engenharia de processos, adequações NR-12 e ART."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Soluções e serviços' }]} light />
+      <h1>Soluções e serviços</h1>
+      <p>Cinco áreas de atuação para projetar, fabricar e operar com segurança.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container solutions-list">
+      {SERVICES.map((service, idx) => (
+        <article class={`solution-row ${idx % 2 === 1 ? 'solution-row--rev' : ''}`}>
+          <div class="solution-row__media">
+            <img
+              src="/images/hero-industrial.webp"
+              alt={`Ilustração da área de ${service.title}`}
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="solution-row__body">
+            <div class="solution-row__head">
+              <span class="solution-row__icon" aria-hidden="true">
+                <Icon name={service.icon} size={28} />
+              </span>
+              <h2>{service.title}</h2>
+            </div>
+            <p>{service.intro}</p>
+            <ul class="solution-row__apps">
+              {service.applications.slice(0, 4).map((app) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>{app}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={`/solucoes/${service.slug}/`} class="btn btn--primary">
+              <span>Saiba mais</span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="process-heading">
+    <div class="container">
+      <h2 id="process-heading">Como trabalhamos</h2>
+      <div class="timeline">
+        {steps.map((step) => (
+          <div class="timeline__item">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .section--alt {
+    background: var(--color-gray-50);
+  }
+
+  .section h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin-bottom: 1.5rem;
+  }
+
+  .solutions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .solution-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem;
+    border-bottom: 3px solid var(--color-sky-400);
+  }
+
+  .solution-row__media img {
+    border-radius: var(--radius-card);
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .solution-row__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .solution-row__icon {
+    color: var(--color-navy-900);
+    display: inline-flex;
+  }
+
+  .solution-row__head h2 {
+    font-size: var(--text-h2);
+    margin: 0;
+  }
+
+  .solution-row__apps {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .solution-row__apps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--color-gray-700);
+  }
+
+  .solution-row__apps :global(svg) {
+    color: var(--color-sky-500);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .timeline__item {
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    border-left: 4px solid var(--color-sky-400);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .timeline__item h3 {
+    font-size: var(--text-h3);
+    color: var(--color-navy-950);
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline__item p {
+    margin: 0;
+    color: var(--color-gray-500);
+  }
+
+  @media (min-width: 768px) {
+    .timeline {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .solution-row {
+      grid-template-columns: 0.95fr 1.05fr;
+      padding: 1.75rem;
+      gap: 2rem;
+    }
+
+    .solution-row--rev .solution-row__media {
+      order: 2;
+    }
+
+    .timeline {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

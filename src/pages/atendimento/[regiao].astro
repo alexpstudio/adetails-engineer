@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { REGIONS } from '../../data/regions';
+import { SERVICES } from '../../data/services';
+
+export function getStaticPaths() {
+  return REGIONS.map((region) => ({
+    params: { regiao: region.slug },
+    props: { region },
+  }));
+}
+
+const { region } = Astro.props;
+---
+
+<BaseLayout title={region.metaTitle} description={region.metaDescription}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Início', href: '/' },
+          { label: 'Atendimento' },
+          { label: region.name },
+        ]}
+        light
+      />
+      <h1>{region.title}</h1>
+      <p>{region.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container region-grid">
+      <div class="region-main">
+        <h2>Cidades e polos atendidos</h2>
+        <ul class="tag-list">
+          {region.cities.map((c) => (
+            <li class="tag">{c}</li>
+          ))}
+        </ul>
+
+        <h2>Setores industriais atendidos</h2>
+        <ul class="check-list">
+          {region.sectors.map((s) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{s}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2>Logística de atendimento</h2>
+        <p>{region.logistics}</p>
+
+        <h2>Principais demandas na região</h2>
+        <ul class="check-list">
+          {region.highlights.map((h) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="region-aside">
+        <div class="aside-box">
+          <h3>Serviços disponíveis</h3>
+          <ul class="service-links">
+            {SERVICES.map((s) => (
+              <li>
+                <a href={`/solucoes/${s.slug}/`}>
+                  <Icon name={s.icon} size={18} />
+                  <span>{s.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--section-py);
+  }
+
+  .region-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .region-main h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .region-main h2:first-child {
+    margin-top: 0;
+  }
+
+  .tag-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.85rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-navy-950);
+  }
+
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .check-list :global(svg) {
+    color: var(--color-sky-500);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .aside-box {
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    padding: 1.25rem;
+  }
+
+  .aside-box h3 {
+    font-size: var(--text-h3);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .service-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-navy-900);
+  }
+
+  @media (min-width: 1024px) {
+    .region-grid {
+      grid-template-columns: 1.4fr 0.75fr;
+    }
+  }
+</style>

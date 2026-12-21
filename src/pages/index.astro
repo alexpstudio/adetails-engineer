@@ -1,0 +1,295 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import ValuesBar from '../components/ValuesBar.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { REGIONS } from '../data/regions';
+
+const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+---
+
+<BaseLayout
+  title="ADETAILS ENGINEER | Engenharia, Projetos e Desenho Técnico"
+  description="Projetos mecânicos, desenho técnico 2D/3D, engenharia de processos, adequações NR-12 e ART para a indústria na Grande SP, ABC e todo o Brasil."
+>
+  <Hero />
+  <ServiceCards />
+  <ValuesBar />
+
+  <section class="home-section" aria-labelledby="featured-projects-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="featured-projects-heading">Projetos em destaque</h2>
+          <p class="section-lead">
+            Exemplos de atuação em estruturas, proteções NR-12 e detalhamento para fabricação.
+          </p>
+        </div>
+        <a href="/portfolio/" class="btn btn--outline-navy">
+          <span>Ver portfólio completo</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        {projects.map((item) => (
+          <article class="project-card">
+            <div class="project-card__thumb" aria-hidden="true">
+              <img
+                src="/images/hero-industrial.webp"
+                alt=""
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="project-card__tag">{item.data.category}</span>
+            </div>
+            <div class="project-card__body">
+              <h3>{item.data.title}</h3>
+              <p>{item.data.summary}</p>
+              <a href={`/portfolio/${item.id}/`} class="project-card__link">
+                <span>Ver projeto</span>
+                <Icon name="arrow" size={16} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-section--alt" aria-labelledby="regions-heading">
+    <div class="container regions-grid">
+      <div class="regions-text">
+        <h2 id="regions-heading">Regiões atendidas</h2>
+        <p>
+          Atendemos a Grande São Paulo, o Grande ABC, todo o Estado de São Paulo e projetos remotos
+          em todo o Brasil, com levantamentos de campo presenciais e entregas digitais padronizadas.
+        </p>
+        <ul class="regions-list">
+          {REGIONS.map((region) => (
+            <li>
+              <a href={`/atendimento/${region.slug}/`} class="region-pill">
+                <Icon name="map" size={18} />
+                <span>{region.name}</span>
+                <Icon name="arrow" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="regions-map" aria-hidden="true">
+        <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="sp-map">
+          <path
+            d="M38 118 L76 62 L148 44 L224 38 L292 64 L326 112 L298 168 L244 198 L178 212 L118 192 L62 164 Z"
+            fill="#E5E9F0"
+            stroke="#0B2545"
+            stroke-width="2.5"
+          />
+          <circle cx="242" cy="148" r="24" fill="rgba(98,190,245,0.28)" stroke="#62BEF5" stroke-width="2" />
+          <circle cx="242" cy="148" r="7" fill="#0B2545" />
+          <text x="200" y="188" fill="#091B33" font-size="12" font-weight="700">Grande SP e ABC</text>
+          <text x="108" y="118" fill="#4A5568" font-size="12" font-weight="600">Estado de São Paulo</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .home-section {
+    padding-block: var(--section-py);
+    background: var(--color-white);
+  }
+
+  .home-section--alt {
+    background: var(--color-gray-50);
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .section-head h2,
+  .regions-text h2 {
+    font-size: var(--text-h2);
+    color: var(--color-navy-950);
+    margin-bottom: 0.35rem;
+  }
+
+  .section-lead {
+    color: var(--color-gray-500);
+    margin: 0;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .project-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 3px solid var(--color-sky-400);
+  }
+
+  .project-card__thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--color-navy-900);
+    overflow: hidden;
+  }
+
+  .project-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  .project-card__tag {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    background: var(--color-sky-400);
+    color: var(--color-navy-950);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .project-card__body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .project-card__body h3 {
+    font-size: var(--text-h3);
+    color: var(--color-navy-950);
+    margin: 0;
+  }
+
+  .project-card__body p {
+    font-size: var(--text-sm);
+    color: var(--color-gray-500);
+    margin: 0;
+    flex: 1;
+  }
+
+  .project-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    color: var(--color-navy-900);
+    margin-top: 0.5rem;
+    min-height: 44px;
+  }
+
+  .project-card__link:hover {
+    color: var(--color-sky-500);
+  }
+
+  .regions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .regions-text p {
+    color: var(--color-gray-700);
+    max-width: 58ch;
+  }
+
+  .regions-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .region-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.6rem 1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-card);
+    font-weight: 600;
+    color: var(--color-navy-950);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .region-pill span {
+    flex: 1;
+  }
+
+  .region-pill:hover {
+    border-color: var(--color-sky-400);
+    transform: translateX(2px);
+  }
+
+  .regions-map {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sp-map {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .section-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .regions-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .regions-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+</style>

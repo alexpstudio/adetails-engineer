@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Você está offline | ADETAILS ENGINEER"
+  description="Sem conexão com a internet no momento."
+  noindex={true}
+>
+  <section class="offline-section">
+    <div class="container offline-box">
+      <svg
+        width="88"
+        height="88"
+        viewBox="0 0 88 88"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        class="offline-svg"
+      >
+        <circle cx="44" cy="44" r="40" fill="#F3F5F8" stroke="#0B2545" stroke-width="2" />
+        <path d="M22 44h14l4-7v14l4-7h-4" stroke="#0B2545" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M52 44h14" stroke="#62BEF5" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M38 26 50 62" stroke="#62BEF5" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+
+      <h1>Você está offline</h1>
+      <p>
+        Algumas páginas continuam disponíveis em cache. Seu pedido de orçamento salvo como rascunho
+        poderá ser enviado quando a conexão voltar.
+      </p>
+
+      <div class="offline-actions">
+        <a href="/" class="btn btn--primary">Tentar novamente</a>
+        <a href="/solucoes/" class="btn btn--outline-navy">Ver serviços</a>
+      </div>
+
+      <div class="offline-pages">
+        <h2>Páginas institucionais</h2>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/quem-somos/">Quem somos</a></li>
+          <li><a href="/solucoes/">Soluções e serviços</a></li>
+          <li><a href="/institucional/">Institucional</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .offline-section {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .offline-box {
+    max-width: 580px;
+    text-align: center;
+  }
+
+  .offline-svg {
+    margin: 0 auto 1.25rem;
+  }
+
+  .offline-box h1 {
+    font-size: var(--text-h1);
+    color: var(--color-navy-950);
+    margin-bottom: 0.5rem;
+  }
+
+  .offline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .offline-pages {
+    text-align: left;
+    background: var(--color-gray-50);
+    border-radius: var(--radius-card);
+    padding: 1.25rem;
+  }
+
+  .offline-pages h2 {
+    font-size: var(--text-h3);
+    margin-bottom: 0.5rem;
+  }
+
+  .offline-pages ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .offline-pages a {
+    color: var(--color-navy-900);
+    text-decoration: underline;
+    line-height: 2;
+  }
+</style>
