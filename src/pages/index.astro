@@ -128,19 +128,15 @@ const orgSchema = {
         </ul>
       </div>
 
-      <div class="regions-map" aria-hidden="true">
-        <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="sp-map">
-          <path
-            d="M38 118 L76 62 L148 44 L224 38 L292 64 L326 112 L298 168 L244 198 L178 212 L118 192 L62 164 Z"
-            fill="#E5E9F0"
-            stroke="#0B2545"
-            stroke-width="2.5"
-          />
-          <circle cx="242" cy="148" r="24" fill="rgba(98,190,245,0.28)" stroke="#62BEF5" stroke-width="2" />
-          <circle cx="242" cy="148" r="7" fill="#0B2545" />
-          <text x="200" y="188" fill="#091B33" font-size="12" font-weight="700">Grande SP e ABC</text>
-          <text x="108" y="118" fill="#4A5568" font-size="12" font-weight="600">Estado de São Paulo</text>
-        </svg>
+      <div class="regions-map">
+        <iframe
+          title="Mapa de São Bernardo do Campo e região do Grande ABC"
+          src="https://maps.google.com/maps?q=S%C3%A3o%20Bernardo%20do%20Campo%2C%20SP%2C%20Brasil&z=12&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          class="gmaps-frame"
+        ></iframe>
       </div>
     </div>
   </section>
@@ -303,13 +299,18 @@ const orgSchema = {
     background: var(--color-white);
     border: 1px solid var(--color-gray-100);
     border-radius: var(--radius-card);
-    padding: 1.5rem;
+    padding: 0.5rem;
     box-shadow: var(--shadow-card);
+    border-bottom: 3px solid var(--color-sky-400);
+    overflow: hidden;
   }
 
-  .sp-map {
+  .gmaps-frame {
+    display: block;
     width: 100%;
-    height: auto;
+    height: 300px;
+    border: 0;
+    border-radius: calc(var(--radius-card) - 2px);
   }
 
   @media (min-width: 768px) {

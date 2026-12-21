@@ -59,7 +59,7 @@ async function main() {
   const csp = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    'frame-src https://challenges.cloudflare.com',
+    'frame-src https://challenges.cloudflare.com https://maps.google.com https://www.google.com',
     "connect-src 'self' https://*.google-analytics.com https://www.googletagmanager.com",
     "img-src 'self' data: https://*.google-analytics.com",
     "style-src 'self' 'unsafe-inline'",
