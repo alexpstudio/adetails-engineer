@@ -1,30 +1,40 @@
-# ADETAILS ENGINEER — site institucional + PWA
+# ADETAILS ENGINEER — Site Institucional + PWA
 
-Astro 7 · React 19 (ilhas) · Netlify (CDN + Functions) · Turnstile · Resend · chatbot com IA · PWA.
+Site institucional e PWA da **ADETAILS ENGINEER LTDA** construído com Astro 7 (`output: 'static'`), React 19 (ilhas interativas), Netlify Functions v2, Cloudflare Turnstile, Resend e `@vite-pwa/astro`.
 
-## Estado atual
-Projeto **preparado para o Antigravity IDE**, ainda não construído. Já existem:
-- `AGENTS.md` e `.agents/rules/` — contexto e regras que o agente aplica automaticamente;
-- `.agents/workflows/` — comandos `/setup`, `/construir-site`, `/build-verificar`, `/testar-formulario`,
-  `/nova-pagina-servico`, `/importar-stitch`, `/deploy-netlify`;
-- `docs/` — arquitetura, prompt de implementação, prompts do Google Stitch, pendências, roteiro do
-  Google Business Profile e os mockups em `docs/referencias/`;
-- `src/config/site.ts`, `src/data/services.ts` e os assets em `public/`.
+## Pré-requisitos
+- Node.js `>= 22.23.4` (recomendado `v22.24.0`)
+- Conta na Netlify, Cloudflare Turnstile e Resend para produção
 
-## Começar no Antigravity
-1. File > Open Folder > esta pasta.
-2. No painel do agente, conferir em Customizations se as regras e workflows aparecem.
-3. Rodar `/setup` e depois `/construir-site` (o agente apresenta o plano antes de codar).
-4. Opcional: gerar as telas no Google Stitch com `docs/PROMPT-STITCH.md`, exportar para `docs/stitch/` e
-   rodar `/importar-stitch`.
+## Setup local
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Copie `.env.example` para `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   As chaves de teste do Turnstile já vêm preenchidas no `.env.example`.
+3. Rode o servidor local:
+   - Apenas frontend: `npm run dev` (`http://localhost:4321`)
+   - Frontend + Netlify Functions (`/api/contact`): `npx netlify dev` (`http://localhost:8888`)
 
 ## Comandos
 | Comando | O que faz |
 |---|---|
-| `npm run dev` | Servidor local (Astro) em http://localhost:4321 |
-| `npx netlify dev` | Site + Functions em http://localhost:8888 |
-| `npm run build` | Build de produção + geração de `dist/_headers` |
-| `npm run preview` | Serve o `dist/` |
+| `npm run check` | Checagem estrita de tipos com `astro check` |
+| `npm run build` | Build de produção + geração de `dist/_headers` com hashes CSP |
+| `npm run preview` | Serve a pasta `dist/` localmente |
+| `npx netlify dev` | Executa Astro + Netlify Functions localmente |
 
-## Antes de publicar
-Resolver os itens bloqueantes de `docs/PENDENCIAS.md` e seguir `/deploy-netlify`.
+## Variáveis de ambiente
+Veja `.env.example`:
+- **Públicas**: `PUBLIC_SITE_URL`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_GA_ID`, `PUBLIC_CHAT_ENABLED` (opcional, padrão desativado).
+- **Secretas (Netlify Functions)**: `TURNSTILE_SECRET_KEY`, `ALLOWED_ORIGINS`, `RATE_LIMIT_SALT`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `LEADS_BACKUP`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `CHAT_SESSION_SECRET`, `CHAT_DAILY_CAP`, `CHAT_ENABLED`.
+
+## Deploy na Netlify
+1. Garanta que todos os itens bloqueantes de `docs/PENDENCIAS.md` foram resolvidos.
+2. Conecte o repositório GitHub na Netlify (`npm run build`, publish `dist`, Node `22`).
+3. Cadastre todas as variáveis de ambiente de produção no painel da Netlify.
+4. Após o deploy, teste `/contato/`, valide o JSON-LD no Rich Results Test e envie `sitemap-index.xml` no Google Search Console.

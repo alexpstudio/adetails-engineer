@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { SITE } from '../../config/site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('artigos');
@@ -14,6 +16,26 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt,
+  author: {
+    '@type': 'Organization',
+    name: SITE.legalName,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.legalName,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}/images/logo-mark-dark.png`,
+    },
+  },
+};
 ---
 
 <BaseLayout
@@ -21,6 +43,7 @@ const { Content } = await render(entry);
   description={entry.data.description}
   type="article"
 >
+  <JsonLd slot="head" schema={articleSchema} />
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs

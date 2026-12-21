@@ -1,0 +1,139 @@
+<div id="install-sheet" class="install-sheet" role="dialog" aria-label="Instalar aplicativo" hidden>
+  <div class="install-sheet__head">
+    <img src="/icon-192.png" alt="Ícone ADETAILS ENGINEER" width="48" height="48" />
+    <div>
+      <strong>Instale o app ADETAILS ENGINEER</strong>
+      <p id="install-sheet-desc">
+        Acesse orçamentos, contatos e serviços direto da tela inicial, mesmo com internet instável.
+      </p>
+    </div>
+  </div>
+  <div class="install-sheet__actions">
+    <button type="button" class="btn btn--outline-navy" id="install-dismiss-btn">Agora não</button>
+    <button type="button" class="btn btn--primary" id="install-confirm-btn">Instalar</button>
+  </div>
+</div>
+
+<script>
+  const DISMISS_KEY = 'adetails_pwa_dismissed_at';
+  const DAYS_30_MS = 30 * 24 * 60 * 60 * 1000;
+  const sheet = document.getElementById('install-sheet');
+  const desc = document.getElementById('install-sheet-desc');
+  const confirmBtn = document.getElementById('install-confirm-btn');
+  const dismissBtn = document.getElementById('install-dismiss-btn');
+
+  let deferredPrompt: { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> } | null = null;
+
+  function wasDismissedRecently(): boolean {
+    try {
+      const ts = Number(localStorage.getItem(DISMISS_KEY) || '0');
+      return ts > 0 && Date.now() - ts < DAYS_30_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function markDismissed() {
+    try {
+      localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    } catch {
+      // ignora
+    }
+    if (sheet) sheet.hidden = true;
+  }
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (!isStandalone && !wasDismissedRecently()) {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e as unknown as typeof deferredPrompt;
+      if (sheet) sheet.hidden = false;
+    });
+
+    if (isIos && sheet && desc && confirmBtn) {
+      desc.textContent = 'Toque em Compartilhar no Safari e depois em "Adicionar à Tela de Início".';
+      confirmBtn.hidden = true;
+      sheet.hidden = false;
+    }
+  }
+
+  confirmBtn?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    await deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      const w = window as unknown as { trackEvent?: (name: string) => void };
+      w.trackEvent?.('pwa_install');
+    }
+    deferredPrompt = null;
+    if (sheet) sheet.hidden = true;
+  });
+
+  dismissBtn?.addEventListener('click', markDismissed);
+</script>
+
+<style>
+  .install-sheet {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(var(--mobile-bar-height) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 110;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-top: 3px solid var(--color-sky-400);
+    border-radius: var(--radius-card);
+    box-shadow: 0 12px 32px rgba(9, 27, 51, 0.25);
+    padding: 1rem;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .install-sheet[hidden] {
+    display: none;
+  }
+
+  .install-sheet__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .install-sheet__head img {
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .install-sheet__head strong {
+    display: block;
+    color: var(--color-navy-950);
+    margin-bottom: 0.2rem;
+  }
+
+  .install-sheet__head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-gray-700);
+  }
+
+  .install-sheet__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 768px) {
+    .install-sheet {
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: auto;
+      margin-inline: 0;
+    }
+  }
+</style>

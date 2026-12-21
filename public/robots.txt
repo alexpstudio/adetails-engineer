@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado/
+Disallow: /offline/
+
+Sitemap: https://www.adetailsengineer.com.br/sitemap-index.xml

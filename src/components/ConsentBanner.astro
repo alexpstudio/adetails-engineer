@@ -1,0 +1,236 @@
+---
+const gaId = import.meta.env.PUBLIC_GA_ID || '';
+---
+
+<div
+  id="consent-banner"
+  class="consent-banner"
+  role="region"
+  aria-label="Preferências de privacidade"
+  data-ga-id={gaId}
+  hidden
+>
+  <div class="container consent-banner__inner">
+    <p class="consent-banner__text">
+      Utilizamos cookies essenciais e, com o seu consentimento, métricas anônimas de acesso (GA4)
+      para melhorar nossos serviços. Leia a{' '}
+      <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+    </p>
+    <div class="consent-banner__actions">
+      <button type="button" class="consent-btn consent-btn--ghost" id="consent-prefs-btn">
+        Preferências
+      </button>
+      <button type="button" class="consent-btn consent-btn--outline" id="consent-reject-btn">
+        Recusar
+      </button>
+      <button type="button" class="consent-btn consent-btn--primary" id="consent-accept-btn">
+        Aceitar
+      </button>
+    </div>
+  </div>
+
+  <div id="consent-prefs-panel" class="container consent-prefs" hidden>
+    <label class="consent-prefs__row">
+      <input type="checkbox" checked disabled />
+      <span>Cookies essenciais (segurança e funcionamento) — sempre ativos</span>
+    </label>
+    <label class="consent-prefs__row">
+      <input type="checkbox" id="consent-analytics-chk" />
+      <span>Cookies analíticos (Google Analytics 4)</span>
+    </label>
+    <button type="button" class="consent-btn consent-btn--primary" id="consent-save-btn">
+      Salvar preferências
+    </button>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'adetails_consent_v1';
+  const banner = document.getElementById('consent-banner');
+  const prefsPanel = document.getElementById('consent-prefs-panel');
+  const acceptBtn = document.getElementById('consent-accept-btn');
+  const rejectBtn = document.getElementById('consent-reject-btn');
+  const prefsBtn = document.getElementById('consent-prefs-btn');
+  const saveBtn = document.getElementById('consent-save-btn');
+  const analyticsChk = document.getElementById('consent-analytics-chk') as HTMLInputElement | null;
+  const gaId = banner?.getAttribute('data-ga-id') || '';
+
+  const w = window as unknown as {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    trackEvent?: (name: string, params?: Record<string, string>) => void;
+  };
+
+  w.dataLayer = w.dataLayer || [];
+  function gtag(...args: unknown[]) {
+    w.dataLayer?.push(args);
+  }
+  w.gtag = gtag;
+
+  // Consent Mode v2 padrão negado
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+  });
+
+  function enableGa(id: string) {
+    if (!id) return;
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${id}"]`)) return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', id, { anonymize_ip: true });
+  }
+
+  w.trackEvent = (name: string, params?: Record<string, string>) => {
+    if (gaId && typeof w.gtag === 'function') {
+      w.gtag('event', name, params || {});
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-track]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const ev = el.dataset.track;
+      if (ev) w.trackEvent?.(ev);
+    });
+  });
+
+  function saveChoice(analytics: boolean) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ analytics, ts: Date.now() }));
+    } catch {
+      // ignora storage bloqueado
+    }
+    if (analytics) enableGa(gaId);
+    if (banner) banner.hidden = true;
+  }
+
+  let saved: { analytics?: boolean } | null = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch {
+    saved = null;
+  }
+
+  if (saved) {
+    if (saved.analytics) enableGa(gaId);
+  } else if (banner) {
+    banner.hidden = false;
+  }
+
+  acceptBtn?.addEventListener('click', () => saveChoice(true));
+  rejectBtn?.addEventListener('click', () => saveChoice(false));
+  prefsBtn?.addEventListener('click', () => {
+    if (prefsPanel) prefsPanel.hidden = !prefsPanel.hidden;
+  });
+  saveBtn?.addEventListener('click', () => saveChoice(Boolean(analyticsChk?.checked)));
+</script>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+    z-index: 120;
+    background: var(--color-navy-950);
+    color: var(--color-white);
+    border-top: 2px solid var(--color-sky-400);
+    padding-block: 1rem;
+    box-shadow: 0 -6px 24px rgba(9, 27, 51, 0.35);
+  }
+
+  .consent-banner[hidden] {
+    display: none;
+  }
+
+  .consent-banner__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .consent-banner__text {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .consent-banner__text a {
+    color: var(--color-sky-400);
+    text-decoration: underline;
+  }
+
+  .consent-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .consent-btn {
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .consent-btn--primary {
+    background: var(--color-sky-400);
+    color: var(--color-navy-950);
+  }
+
+  .consent-btn--outline {
+    background: transparent;
+    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .consent-btn--ghost {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: underline;
+  }
+
+  .consent-prefs {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .consent-prefs[hidden] {
+    display: none;
+  }
+
+  .consent-prefs__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 768px) {
+    .consent-banner {
+      bottom: 0;
+    }
+
+    .consent-banner__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .consent-banner__actions {
+      flex-shrink: 0;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SERVICES } from '../data/services';
 import { SITE, whatsappLink } from '../config/site';
+import { clearContactDraft, loadContactDraft, saveContactDraft } from '../scripts/offline-draft';
 import Turnstile from './Turnstile';
 
 interface Props {
@@ -67,11 +68,71 @@ export default function ContactForm({ turnstileSiteKey }: Props) {
         }
       }
     }
+    // Carrega rascunho salvo offline em IndexedDB (reenvio somente por ação do usuário)
+    loadContactDraft().then((draft) => {
+      if (!draft) return;
+      if (draft.name) setName(draft.name);
+      if (draft.phone) setPhone(draft.phone);
+      if (draft.email) setEmail(draft.email);
+      if (draft.company) setCompany(draft.company);
+      if (draft.city) setCity(draft.city);
+      if (draft.state) setStateUf(draft.state);
+      if (draft.service) setService(draft.service);
+      if (draft.description) setDescription(draft.description);
+    });
   }, []);
+
+  useEffect(() => {
+    if (!name && !phone && !email && !description) return;
+    const timer = window.setTimeout(() => {
+      saveContactDraft({
+        name,
+        phone,
+        email,
+        company,
+        city,
+        state: stateUf,
+        service,
+        description,
+        updatedAt: Date.now(),
+      });
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [name, phone, email, company, city, stateUf, service, description]);
 
   const handleToken = useCallback((token: string) => {
     setTurnstileToken(token);
+    // Carrega rascunho salvo offline em IndexedDB (reenvio somente por ação do usuário)
+    loadContactDraft().then((draft) => {
+      if (!draft) return;
+      if (draft.name) setName(draft.name);
+      if (draft.phone) setPhone(draft.phone);
+      if (draft.email) setEmail(draft.email);
+      if (draft.company) setCompany(draft.company);
+      if (draft.city) setCity(draft.city);
+      if (draft.state) setStateUf(draft.state);
+      if (draft.service) setService(draft.service);
+      if (draft.description) setDescription(draft.description);
+    });
   }, []);
+
+  useEffect(() => {
+    if (!name && !phone && !email && !description) return;
+    const timer = window.setTimeout(() => {
+      saveContactDraft({
+        name,
+        phone,
+        email,
+        company,
+        city,
+        state: stateUf,
+        service,
+        description,
+        updatedAt: Date.now(),
+      });
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [name, phone, email, company, city, stateUf, service, description]);
 
   const addFiles = (incoming: FileList | null) => {
     if (!incoming) return;
@@ -150,6 +211,7 @@ export default function ContactForm({ turnstileSiteKey }: Props) {
 
       if (res.ok) {
         setStatus('success');
+        await clearContactDraft();
         const w = window as unknown as { trackEvent?: (name: string, params?: Record<string, string>) => void };
         w.trackEvent?.('generate_lead', { service });
         window.location.href = '/obrigado/';

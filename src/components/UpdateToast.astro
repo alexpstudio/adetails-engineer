@@ -1,0 +1,61 @@
+<div id="pwa-update-toast" class="update-toast" role="status" aria-live="polite" hidden>
+  <span>Nova versão disponível.</span>
+  <button type="button" id="pwa-update-btn">Atualizar</button>
+</div>
+
+<script>
+  import { registerSW } from 'virtual:pwa-register';
+
+  const toast = document.getElementById('pwa-update-toast');
+  const btn = document.getElementById('pwa-update-btn');
+
+  const updateSW = registerSW({
+    onNeedRefresh() {
+      if (toast) toast.hidden = false;
+    },
+  });
+
+  btn?.addEventListener('click', () => {
+    updateSW(true);
+  });
+</script>
+
+<style>
+  .update-toast {
+    position: fixed;
+    left: 1rem;
+    bottom: calc(var(--mobile-bar-height) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 130;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: var(--color-navy-950);
+    color: var(--color-white);
+    border: 1px solid var(--color-sky-400);
+    border-radius: var(--radius-pill);
+    padding: 0.55rem 0.75rem 0.55rem 1.15rem;
+    box-shadow: 0 8px 24px rgba(9, 27, 51, 0.35);
+    font-size: var(--text-sm);
+  }
+
+  .update-toast[hidden] {
+    display: none;
+  }
+
+  .update-toast button {
+    min-height: 36px;
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: var(--color-sky-400);
+    color: var(--color-navy-950);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    .update-toast {
+      bottom: 1.25rem;
+    }
+  }
+</style>

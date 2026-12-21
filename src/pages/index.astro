@@ -6,9 +6,53 @@ import ServiceCards from '../components/ServiceCards.astro';
 import ValuesBar from '../components/ValuesBar.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
 import { REGIONS } from '../data/regions';
+import { SERVICES } from '../data/services';
+import { SITE } from '../config/site';
 
 const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+
+const sameAs = Object.values(SITE.social).filter(Boolean);
+const address: Record<string, string> = {
+  '@type': 'PostalAddress',
+  addressLocality: SITE.address.city,
+  addressRegion: SITE.address.region,
+  addressCountry: SITE.address.country,
+};
+if (SITE.address.showStreet && SITE.address.street) {
+  address.streetAddress = SITE.address.street;
+}
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/images/logo-mark-dark.png`,
+  image: `${SITE.url}/images/og-default.jpg`,
+  telephone: SITE.phone.e164,
+  email: SITE.email,
+  address,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.lat,
+    longitude: SITE.geo.lng,
+  },
+  areaServed: SITE.areaServed,
+  openingHoursSpecification: SITE.openingHours.map((oh) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: oh.days,
+    opens: oh.opens,
+    closes: oh.closes,
+  })),
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+  knowsAbout: [
+    ...SERVICES.map((s) => s.title),
+    ...SITE.cnaes.map((c) => `${c.code} ${c.label}`),
+  ],
+};
 ---
 
 <BaseLayout
@@ -16,6 +60,7 @@ const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order 
   description="Projetos mecânicos, desenho técnico 2D/3D, engenharia de processos, adequações NR-12 e ART para a indústria na Grande SP, ABC e todo o Brasil."
 >
   <Hero />
+  <JsonLd slot="head" schema={orgSchema} />
   <ServiceCards />
   <ValuesBar />
 

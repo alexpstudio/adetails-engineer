@@ -18,10 +18,11 @@ Itens que o agente NÃO deve inventar. Marque [x] quando resolvido e atualize `s
 - [ ] LinkedIn, Instagram, YouTube (se houver).
 - [ ] Revisão técnica dos textos de serviços e artigos pelos engenheiros.
 - [ ] Revisão da Política de Privacidade e dos Termos de Uso por advogado.
+- [ ] Validação do conjunto 3D interativo em `/portfolio/` com a equipe de engenharia (hoje é demonstrativo).
 
 ## Contas e chaves
 - [ ] Cloudflare Turnstile (site key e secret do domínio final).
 - [ ] Resend (domínio verificado com SPF, DKIM, DMARC).
-- [ ] Chave da API da Anthropic para o chatbot.
+- [ ] Chave da API da Anthropic para o chatbot (opcional: recurso desativado por padrão via `PUBLIC_CHAT_ENABLED` / `CHAT_ENABLED`).
 - [ ] Propriedade GA4 e Google Search Console.
 - [ ] Perfil no Google Business Profile (ver `GOOGLE-BUSINESS-PROFILE.md`).
